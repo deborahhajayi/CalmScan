@@ -10,5 +10,5 @@ src/test_rule_based.py
 src/train_classifier.py
 data/
 models/
-
+.env
 
