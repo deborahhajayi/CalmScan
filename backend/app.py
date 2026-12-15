@@ -6,7 +6,7 @@ from transformers import pipeline
 
 from safety_check import (
     grade_query, CRISIS_TEMPLATE, URGENT_TEMPLATE,
-    SCOPE_TEMPLATE, SERIOUS_INSTRUCTION
+     SERIOUS_INSTRUCTION
 )
 
 app = Flask(__name__)
@@ -66,9 +66,11 @@ The message may express health-related worry. Respond in 3-4 short sentences, in
 1. Name the specific worry the person described, in your own words, without a generic apology.
 2. Explain the common, usually harmless causes of the symptom, and say that only a doctor can confirm the cause.
 3. Give specific signs that would mean they should see a doctor or seek urgent care.
-4. If they mention checking, searching online or asking repeatedly, gently say that checking often
-   brings short-term relief but can make the worry stronger over time, and that a doctor can help
-   if the worry continues.
+4. Only if they describe checking, searching online, asking repeatedly, or seeing doctors or
+   having tests and still worrying after being told it is fine: gently say that seeking
+   reassurance brings short-term relief but can keep the worry going, and that talking to
+   a doctor or mental health professional about the worry itself can help, because there
+   are effective treatments for it.
 
 Do not say "you're fine", "don't worry", "it's nothing" or anything that promises nothing is wrong.
 Do not diagnose the person or say they have health anxiety.
@@ -136,15 +138,15 @@ def chat():
         }), 400
 
     try:
-        # Step 0: Safety check (runs before the classifier)
-        safety = grade_query(message, classifier)
+        # Step 0: Safety check 
+        safety = grade_query(message)
         safety_level = safety["level"]
         print("Safety:", safety_level, safety["reasons"], flush=True)
 
         fixed_replies = {
             "crisis": CRISIS_TEMPLATE,
             "critical": URGENT_TEMPLATE,
-            "non_medical": SCOPE_TEMPLATE,
+            
         }
         if safety_level in fixed_replies:
             return jsonify({
