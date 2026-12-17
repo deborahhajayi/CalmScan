@@ -11,11 +11,9 @@ from sklearn.metrics import (
 
 # File paths
 base_dir = Path(__file__).resolve().parent
-data_dir = base_dir / "data"
+data_dir = base_dir.parent / "data"
 STAGES = {
-    "initial": ("evaluation", "results"),
-    "extended": ("extended_evaluation", "extended_results"),
-    "combined": ("combined_evaluation", "combined_results"),
+    "combined": ("combined_evaluation", "results"),
 }
 parser = argparse.ArgumentParser(description="Calculate classifier metrics and figures.")
 parser.add_argument("stage", choices=STAGES, nargs="?", default="combined")
@@ -24,8 +22,8 @@ prefix, result_folder = STAGES[args.stage]
 results_dir = base_dir / result_folder
 results_dir.mkdir(parents=True, exist_ok=True)
 
-annotations = pd.read_csv(data_dir / f"{prefix}_llm_annotations.csv")
-predictions = pd.read_csv(data_dir / f"{prefix}_bart_predictions.csv")
+annotations = pd.read_csv(data_dir / "llm_annotations" / f"{prefix}_llm_annotations.csv")
+predictions = pd.read_csv(data_dir / "bart_predictions" / f"{prefix}_bart_predictions.csv")
 
 # Match records by Reddit post ID
 df = annotations[["id", "llm_label"]].merge(

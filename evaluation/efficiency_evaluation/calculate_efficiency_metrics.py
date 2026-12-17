@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 # File paths
 BASE_DIR = Path(__file__).resolve().parent
-RESULTS_DIR = BASE_DIR / "efficiency_results"
+RESULTS_DIR = BASE_DIR / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)

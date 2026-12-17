@@ -4,21 +4,21 @@ import pandas as pd
 from pathlib import Path
 
 # Project and file paths
-base_dir = Path(__file__).resolve().parent
+base_dir = Path(__file__).resolve().parent.parent
 project_dir = base_dir.parent
 
 STAGES = {
     "validation": "validation",
-    "initial": "evaluation",
-    "extended": "extended_evaluation",
+    "combined": "combined_evaluation",
 }
+
 parser = argparse.ArgumentParser(description="Run BART classification on an evaluation sample.")
 parser.add_argument("stage", choices=STAGES)
 parser.add_argument("--overwrite", action="store_true")
 args = parser.parse_args()
 prefix = STAGES[args.stage]
-data_path = base_dir / "data" / f"{prefix}_posts.csv"
-output_path = base_dir / "data" / f"{prefix}_bart_predictions.csv"
+data_path = base_dir / "data" / "samples" / f"{prefix}_posts.csv"
+output_path = base_dir / "data" / "bart_predictions" / f"{prefix}_bart_predictions.csv"
 if output_path.exists() and not args.overwrite:
     parser.exit(1, f"{output_path} already exists. Use --overwrite only to regenerate it.\n")
 

@@ -7,13 +7,12 @@ from pathlib import Path
 
 # File paths
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR.parent / "data"
 
 STAGES = {
     "pilot": ("pilot_posts.csv", "pilot_annotations_v3.csv"),
-    "validation": ("validation_posts.csv", "validation_llm_annotations_v4.csv"),
-    "initial": ("evaluation_posts.csv", "evaluation_llm_annotations.csv"),
-    "extended": ("extended_evaluation_posts.csv", "extended_evaluation_llm_annotations.csv"),
+    "validation": ("validation_posts.csv", "validation_qwen_annotations_v2.csv"),
+    "combined": ("combined_evaluation_posts.csv", "combined_evaluation_llm_annotations.csv"),
 }
 parser = argparse.ArgumentParser(description="Annotate an evaluation sample using Ollama.")
 parser.add_argument("stage", choices=STAGES)
@@ -25,8 +24,8 @@ MODEL = args.model
 input_name, output_name = STAGES[args.stage]
 if MODEL == "gemma3:4b":
     output_name = "validation_gemma_annotations_v2.csv" if args.stage == "validation" else f"{args.stage}_gemma_annotations.csv"
-INPUT_FILE = DATA_DIR / input_name
-OUTPUT_FILE = args.output or DATA_DIR / output_name
+INPUT_FILE = DATA_DIR / "samples" / input_name
+OUTPUT_FILE = args.output or DATA_DIR / "llm_annotations" / output_name
 PROMPT_FILE = args.prompt
 URL = "http://localhost:11434/api/chat"
 MAX_RETRIES = 3

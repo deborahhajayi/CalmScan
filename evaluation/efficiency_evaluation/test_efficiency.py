@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 # File paths
 BASE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = BASE_DIR.parent
-DATA_DIR = BASE_DIR / "data"
+PROJECT_DIR = BASE_DIR.parent.parent
+DATA_DIR = BASE_DIR.parent / "data"
 
 # Import existing CalmScan backend
 sys.path.insert(0, str(PROJECT_DIR / "backend"))
@@ -258,13 +258,13 @@ def monitor_request(client, message):
 
 
 # Load efficiency dataset
-df = pd.read_csv(DATA_DIR / "efficiency_posts.csv")
+df = pd.read_csv(DATA_DIR / "samples" / "efficiency_posts.csv")
 
 # Randomize testing order reproducibly
 df = df.sample(frac=1, random_state=46).reset_index(drop=True)
 
 # Create results directory
-RESULTS_DIR = BASE_DIR / "efficiency_results"
+RESULTS_DIR = BASE_DIR / "results"
 RESULTS_DIR.mkdir(exist_ok=True)
 
 OUTPUT_PATH = RESULTS_DIR / "efficiency_results.csv"
