@@ -20,6 +20,16 @@ export function ChatInput({ chatMessages, setChatMessages }) {
     setIsLoading(true);
     setInputText('');
 
+    // Keep the 10 most recent messages as conversation context.
+    // Convert the frontend message format into the format Flask expects.
+    const history = chatMessages
+      .slice(-10)
+      .filter(chatMessage => typeof chatMessage.message === 'string')
+      .map(chatMessage => ({
+        role: chatMessage.sender === 'user' ? 'user' : 'assistant',
+        content: chatMessage.message
+      }));
+
     const newChatMessages = [
       ...chatMessages,
       {
@@ -44,7 +54,10 @@ export function ChatInput({ chatMessages, setChatMessages }) {
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ message })
+        body: JSON.stringify({
+          message,
+          history
+        })
       });
 
       const data = await apiResponse.json();
