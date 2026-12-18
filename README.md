@@ -1,9 +1,5 @@
 # CalmScan
 
-**An anxiety-aware health chatbot for cyberchondria support**
-
-> ⚠️ CalmScan is a research prototype. It does not diagnose medical or psychological conditions and does not replace professional care. If you are in crisis in Canada, call or text **9-8-8**. In an emergency, call **911**.
-
 ## Overview
 
 More and more people use online health resources and AI chatbots to look up their symptoms and health concerns. These tools make health information easy to reach, but repeated searching and reassurance seeking can increase health-related worry, a pattern associated with cyberchondria [1], [2]. Chatbots may reinforce this cycle by offering reassurance without considering how users interpret and respond to health information.
